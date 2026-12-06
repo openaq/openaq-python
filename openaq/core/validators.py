@@ -13,12 +13,14 @@ from openaq.core.types import (
     _PARAMETER_TYPE_VALUES,
     _ROLLUP_VALUES,
     _SORT_ORDER_VALUES,
+    _LATEST_ORDER_BY_VALUES,
     BboxOnly,
     CoordinatesRadius,
     Data,
     ParameterType,
     Rollup,
     SortOrder,
+    LatestOrderBy,
 )
 
 
@@ -482,6 +484,17 @@ def validate_order_by(order_by: object) -> str:
     if not isinstance(order_by, str):
         message = f"order by parameter must be a string, got: {type(order_by)}"
         raise InvalidParameterError(message)
+    return order_by
+
+def latest_order_by_check(order_by: object) -> TypeGuard[LatestOrderBy]:
+    return isinstance(order_by, str) and order_by in _LATEST_ORDER_BY_VALUES
+
+
+def validate_latest_order_by(order_by: object) -> LatestOrderBy:
+    if not latest_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LATEST_ORDER_BY_VALUES)}"
+        )
     return order_by
 
 
@@ -981,3 +994,4 @@ def validate_parameter_type(parameter_type: object) -> ParameterType:
             f"Invalid parameter_type type: {parameter_type}. Must be one of: {', '.join(_PARAMETER_TYPE_VALUES)}"
         )
     return parameter_type
+

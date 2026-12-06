@@ -108,7 +108,7 @@ latest(
   page: int = 1,
   limit: int = 100,
   datetime_min: datetime.datetime | str | None = None,
-  order_by: Literal['sensorsId', 'locationsId'] | None = None,
+  order_by: Literal['sensors_id', 'locations_id'] | None = None,
   sort_order: Literal['asc', 'ASC', 'desc', 'DESC'] | None = None
   ) -> LatestResponse
 ```
@@ -121,7 +121,7 @@ latest(
 | page | `int` The page number to retrieve, defaults to 1 | Must be greater than zero |
 | limit | `int` The number of results returned per page, defaults to 100 | Must be between 1 and 1,000 |
 | datetime_min | `datetime.datetime` or and ISO-8601 formatted string filters latest measurements to after this date. | Optional |
-| order_by | `str \| None` The field by which to sort results, API defaults to `sensorsId`. Currently `sensorsId` and `locationsId` are supported | |
+| order_by | `str \| None` The field by which to sort results, API defaults to `sensos_id`. Currently `sensors_id` and `locations_id` are supported | |
 | sort_order | `str \| None` The sort direction for the `order_by` field, defaults to `desc` | Must be one of: `asc`, `desc`, `ASC`, `DESC` |
 
 #### Example

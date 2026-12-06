@@ -1,11 +1,10 @@
 """Resource model for interacting with the parameters endpoints of the OpenAQ API."""
 
 import datetime
-from typing import Literal
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import LatestResponse, ParametersResponse
-from openaq.core.types import ParameterType, SortOrder
+from openaq.core.types import ParameterType, SortOrder, LatestOrderBy
 from openaq.core.validators import (
     validate_datetime,
     validate_geospatial_params,
@@ -21,6 +20,11 @@ from openaq.core.validators import (
 
 from .base import ResourceBase
 
+
+_LATEST_ORDER_BY_API = {
+    "sensors_id": "sensorsId",
+    "locations_id": "locationsId",
+}
 
 class Parameters(ResourceBase):
     """Provides methods to retrieve the parameter resource from the OpenAQ API."""
@@ -55,7 +59,7 @@ class Parameters(ResourceBase):
         page: int = 1,
         limit: int = 100,
         datetime_min: datetime.datetime | str | None = None,
-        order_by: Literal["sensorsId", "locationsId"] | None = None,
+        order_by: LatestOrderBy | None = None,
         sort_order: SortOrder | None = None,
     ) -> LatestResponse:
         """Retrieve latest measurements from a location.
@@ -96,7 +100,7 @@ class Parameters(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = _LATEST_ORDER_BY_API[validate_order_by(order_by)]
         params = build_query_params(
             page=page,
             limit=limit,
