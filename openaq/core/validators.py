@@ -824,6 +824,27 @@ def datetime_timezone_consistency_check(
     return (datetime_from.utcoffset() is None) == (datetime_to.utcoffset() is None)
 
 
+def validate_datetime(parameter_name: str, dt: object) -> datetime.datetime | str:
+    """Check that a datetime value is a valid datetime.datetime.
+
+    Args:
+        parameter_name: The name of the parameter, used for Error
+        dt: Value representing the datetime parameter
+
+    Returns:
+        The unaltered validated dt value
+
+    Raises:
+        InvalidParameterError: If parameter is not of datetime.datetime or string formatted as ISO 8601.
+
+    """
+    if not datetime_check(dt):
+        raise InvalidParameterError(
+            f"Invalid {parameter_name} parameter, must be either datetime.datetime type or ISO-8601 formatted date string, got {type(dt)}"
+        )
+    return dt
+
+
 def validate_datetime_params(
     data: Data,
     datetime_from: datetime.datetime | str | None,
