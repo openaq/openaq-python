@@ -11,6 +11,7 @@ from openaq.core.validators import (
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_iso_param,
+    validate_latest_order_by,
     validate_limit_param,
     validate_order_by,
     validate_page_param,
@@ -96,16 +97,17 @@ class Parameters(ResourceBase):
         page = validate_page_param(page)
         limit = validate_limit_param(limit)
         if datetime_min is not None:
-            datetime_min = validate_datetime(datetime_min)
+            datetime_min = validate_datetime("datetime_min", datetime_min)
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
+        api_order_by: str | None = None
         if order_by is not None:
-            order_by = _LATEST_ORDER_BY_API[validate_order_by(order_by)]
+            api_order_by = _LATEST_ORDER_BY_API[validate_latest_order_by(order_by)]
         params = build_query_params(
             page=page,
             limit=limit,
             datetime_min=datetime_min,
-            order_by=order_by,
+            order_by=api_order_by,
             sort_order=sort_order,
         )
         latest = self._client._get(f"/parameters/{parameters_id}/latest", params=params)
