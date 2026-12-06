@@ -24,7 +24,7 @@ _DATA_VALUES = get_args(DatetimeData) + get_args(DateData)
 ParameterType: TypeAlias = Literal["pollutant", "meteorological"]
 _PARAMETER_TYPE_VALUES = get_args(ParameterType)
 
-SortOrder: TypeAlias = Literal["asc", "desc"]
+SortOrder: TypeAlias = Literal["asc", "desc", "ASC", "DESC"]
 _SORT_ORDER_VALUES = get_args(SortOrder)
 
 LatestOrderBy: TypeAlias = Literal["sensors_id", "locations_id"]

@@ -4,7 +4,7 @@ import datetime
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import LatestResponse, ParametersResponse
-from openaq.core.types import ParameterType, SortOrder, LatestOrderBy
+from openaq.core.types import LatestOrderBy, ParameterType, SortOrder
 from openaq.core.validators import (
     validate_datetime,
     validate_geospatial_params,
@@ -20,11 +20,11 @@ from openaq.core.validators import (
 
 from .base import ResourceBase
 
-
 _LATEST_ORDER_BY_API = {
     "sensors_id": "sensorsId",
     "locations_id": "locationsId",
 }
+
 
 class Parameters(ResourceBase):
     """Provides methods to retrieve the parameter resource from the OpenAQ API."""

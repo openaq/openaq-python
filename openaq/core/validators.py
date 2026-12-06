@@ -10,17 +10,17 @@ from openaq.core.exceptions import (
 )
 from openaq.core.types import (
     _DATA_VALUES,
+    _LATEST_ORDER_BY_VALUES,
     _PARAMETER_TYPE_VALUES,
     _ROLLUP_VALUES,
     _SORT_ORDER_VALUES,
-    _LATEST_ORDER_BY_VALUES,
     BboxOnly,
     CoordinatesRadius,
     Data,
+    LatestOrderBy,
     ParameterType,
     Rollup,
     SortOrder,
-    LatestOrderBy,
 )
 
 
@@ -486,11 +486,31 @@ def validate_order_by(order_by: object) -> str:
         raise InvalidParameterError(message)
     return order_by
 
+
 def latest_order_by_check(order_by: object) -> TypeGuard[LatestOrderBy]:
+    """Check if value is a valid order_by value for parameters/{parameters_id}/latest.
+
+    Args:
+        order_by: Value to validate as a order_by query parameter.
+
+    Returns:
+        True if value is one of the valid values, False otherwise.
+    """
     return isinstance(order_by, str) and order_by in _LATEST_ORDER_BY_VALUES
 
 
 def validate_latest_order_by(order_by: object) -> LatestOrderBy:
+    """Validate order_by query parameter for `parameters/{parameters_id}/latest` and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated sort_order value (one of: 'sensors_id' or 'locations_id').
+
+    Raises:
+        InvalidParameterError: If order_by is not a valid order by string.
+    """
     if not latest_order_by_check(order_by):
         raise InvalidParameterError(
             f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LATEST_ORDER_BY_VALUES)}"
@@ -994,4 +1014,3 @@ def validate_parameter_type(parameter_type: object) -> ParameterType:
             f"Invalid parameter_type type: {parameter_type}. Must be one of: {', '.join(_PARAMETER_TYPE_VALUES)}"
         )
     return parameter_type
-
