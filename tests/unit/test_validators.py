@@ -51,7 +51,7 @@ from openaq.core.validators import (
     validate_sort_order,
 )
 
-MAX_ID = 2**31 - 1
+MAX_ID = (1 << 31) - 1
 
 DATA_VALUES = ("measurements", "hours", "days", "years")
 ROLLUP_VALUES = (
