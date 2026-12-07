@@ -10,12 +10,14 @@ from openaq.core.exceptions import (
 )
 from openaq.core.types import (
     _DATA_VALUES,
+    _LATEST_ORDER_BY_VALUES,
     _PARAMETER_TYPE_VALUES,
     _ROLLUP_VALUES,
     _SORT_ORDER_VALUES,
     BboxOnly,
     CoordinatesRadius,
     Data,
+    LatestOrderBy,
     ParameterType,
     Rollup,
     SortOrder,
@@ -51,7 +53,7 @@ def validate_integer_id(id: object) -> int:
         IdentifierOutOfBoundsError: If ID is not a positive integer within valid range.
     """
     if not integer_id_check(id):
-        message = f"ID values must be between 1 and {1 << 31 - 1}, got {id}"
+        message = f"ID values must be between 1 and {(1 << 31) - 1}, got {id}"
         raise IdentifierOutOfBoundsError(message)
     return id
 
@@ -485,6 +487,37 @@ def validate_order_by(order_by: object) -> str:
     return order_by
 
 
+def latest_order_by_check(order_by: object) -> TypeGuard[LatestOrderBy]:
+    """Check if value is a valid order_by value for parameters/{parameters_id}/latest.
+
+    Args:
+        order_by: Value to validate as a order_by query parameter.
+
+    Returns:
+        True if value is one of the valid values, False otherwise.
+    """
+    return isinstance(order_by, str) and order_by in _LATEST_ORDER_BY_VALUES
+
+
+def validate_latest_order_by(order_by: object) -> LatestOrderBy:
+    """Validate order_by query parameter for `parameters/{parameters_id}/latest` and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated sort_order value (one of: 'sensors_id' or 'locations_id').
+
+    Raises:
+        InvalidParameterError: If order_by is not a valid order by string.
+    """
+    if not latest_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LATEST_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
 def validate_sort_order(sort_order: object) -> SortOrder:
     """Validate sort_order query parameter and raise error if invalid.
 
@@ -823,6 +856,28 @@ def datetime_timezone_consistency_check(
     """
     return (datetime_from.utcoffset() is None) == (datetime_to.utcoffset() is None)
 
+
+def validate_datetime(parameter_name: str, dt: object) -> datetime.datetime | str:
+    """Check that a datetime value is a valid datetime.datetime.
+
+    Args:
+        parameter_name: The name of the parameter, used for Error
+        dt: Value representing the datetime parameter
+
+    Returns:
+        The unaltered validated dt value
+
+    Raises:
+        InvalidParameterError: If parameter is not of datetime.datetime or string formatted as ISO 8601.
+
+    """
+    if not datetime_check(dt):
+        raise InvalidParameterError(
+            f"Invalid {parameter_name} parameter, must be either datetime.datetime type or ISO-8601 formatted date string, got {type(dt)}"
+        )
+    return dt
+
+
 def validate_datetime_params(
     data: Data,
     datetime_from: datetime.datetime | str | None,
@@ -858,11 +913,15 @@ def validate_datetime_params(
         )
 
     if data in ["days", "years"]:
-        if date_to:
-            if not date_check(date_from) or not date_check(date_to):
+        if date_to is not None:
+            if (date_from is not None and not date_check(date_from)) or not date_check(
+                date_to
+            ):
                 raise InvalidParameterError(
                     f"Invalid date_from or date_to, must be either datetime.date type or ISO-8601 formatted date string, got {type(date_from)} and {type(date_to)}"
                 )
+            if date_from is None:
+                return (None, None, None, to_date(date_to))
             date_from_date = to_date(date_from)
             date_to_date = to_date(date_to)
             if not date_from_lesser_check(date_from_date, date_to_date):
@@ -886,13 +945,19 @@ def validate_datetime_params(
 
     else:  # data in ['measurements', 'hours']
         if datetime_to is not None:
-            if not datetime_check(datetime_from) or not datetime_check(datetime_to):
+            if (
+                datetime_from is not None and not datetime_check(datetime_from)
+            ) or not datetime_check(datetime_to):
                 raise InvalidParameterError(
                     f"Invalid datetime_from or datetime_to, must be either datetime.datetime type or ISO-8601 formatted string, got {type(datetime_from)} and {type(datetime_to)}"
                 )
+            if datetime_from is None:
+                return (None, to_datetime(datetime_to), None, None)
             datetime_from_datetime = to_datetime(datetime_from)
             datetime_to_datetime = to_datetime(datetime_to)
-            if not datetime_timezone_consistency_check(datetime_from_datetime, datetime_to_datetime):
+            if not datetime_timezone_consistency_check(
+                datetime_from_datetime, datetime_to_datetime
+            ):
                 raise InvalidParameterError(
                     "datetime_from and datetime_to must both include a timezone or both omit one"
                 )

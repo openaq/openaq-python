@@ -2,15 +2,6 @@
 
 from typing import Literal, TypeAlias, TypedDict, get_args
 
-_ROLLUP_VALUES = (
-    "hourly",
-    "daily",
-    "monthly",
-    "yearly",
-    "hourofday",
-    "dayofweek",
-    "monthofyear",
-)
 Rollup: TypeAlias = Literal[
     "hourly",
     "daily",
@@ -20,6 +11,8 @@ Rollup: TypeAlias = Literal[
     "dayofweek",
     "monthofyear",
 ]
+
+_ROLLUP_VALUES = get_args(Rollup)
 
 DatetimeData: TypeAlias = Literal["measurements", "hours"]
 
@@ -31,9 +24,11 @@ _DATA_VALUES = get_args(DatetimeData) + get_args(DateData)
 ParameterType: TypeAlias = Literal["pollutant", "meteorological"]
 _PARAMETER_TYPE_VALUES = get_args(ParameterType)
 
-SortOrder: TypeAlias = Literal["ASC", "DESC", "asc", "desc"]
+SortOrder: TypeAlias = Literal["asc", "desc", "ASC", "DESC"]
 _SORT_ORDER_VALUES = get_args(SortOrder)
 
+LatestOrderBy: TypeAlias = Literal["sensors_id", "locations_id"]
+_LATEST_ORDER_BY_VALUES = get_args(LatestOrderBy)
 
 CoordinatesRadius: TypeAlias = tuple[tuple[float, float], int, None]
 
