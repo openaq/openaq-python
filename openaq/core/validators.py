@@ -53,7 +53,7 @@ def validate_integer_id(id: object) -> int:
         IdentifierOutOfBoundsError: If ID is not a positive integer within valid range.
     """
     if not integer_id_check(id):
-        message = f"ID values must be between 1 and {1 << 31 - 1}, got {id}"
+        message = f"ID values must be between 1 and {(1 << 31) - 1}, got {id}"
         raise IdentifierOutOfBoundsError(message)
     return id
 
