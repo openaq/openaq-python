@@ -136,7 +136,7 @@ class TestParameters:
     ):
         mock_client._get.return_value = mock_latest_response
         result = parameters.latest(2)
-        mock_client._get.assert_called_once_with("/parameters/2/latest")
+        mock_client._get.assert_called_once_with("/parameters/2/latest", params={"page": 1, "limit": 100})
         assert isinstance(result, LatestResponse)
         assert len(result.results) == 2
 

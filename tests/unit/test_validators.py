@@ -35,6 +35,7 @@ from openaq.core.validators import (
     validate_coordinates,
     validate_data,
     validate_data_rollup_compatibility,
+    validate_datetime,
     validate_datetime_params,
     validate_geospatial_params,
     validate_integer_id,
@@ -736,6 +737,49 @@ def test_datetime_check(value: object, valid: bool):
 def test_to_datetime(value: datetime.datetime | str, expected: datetime.datetime):
     assert to_datetime(value) == expected
 
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        pytest.param(datetime.datetime(2024, 1, 1), id="naive-datetime"),
+        pytest.param(
+            datetime.datetime(2024, 1, 1, 12, 30, 45, tzinfo=datetime.UTC),
+            id="aware-datetime",
+        ),
+        pytest.param("2024-01-01", id="date-only-string"),
+        pytest.param("2024-01-01T12:30:45", id="naive-string"),
+        pytest.param("2024-01-01T12:30:45Z", id="utc-z-string"),
+        pytest.param("2024-01-01T12:30:45+05:30", id="offset-string"),
+    ],
+)
+def test_validate_datetime_valid(value: datetime.datetime | str):
+    assert validate_datetime("datetime_from", value) is value
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        pytest.param(None, id="none"),
+        pytest.param(datetime.date(2026, 1, 1), id="date-object"),
+        pytest.param(20260101, id="int"),
+        pytest.param(4.2, id="float"),
+        pytest.param(True, id="bool"),
+        pytest.param("", id="empty-string"),
+        pytest.param("not-a-date", id="garbage-string"),
+        pytest.param("2026-13-01", id="invalid-month"),
+        pytest.param("2026-02-30", id="invalid-day"),
+        pytest.param(["2026-01-01"], id="list"),
+    ],
+)
+def test_validate_datetime_invalid(value: object):
+    with pytest.raises(InvalidParameterError):
+        validate_datetime("datetime_from", value)
+
+
+@pytest.mark.parametrize("parameter_name", ["datetime_from", "datetime_to"])
+def test_validate_datetime_error_includes_parameter_name(parameter_name: str):
+    with pytest.raises(InvalidParameterError, match=parameter_name):
+        validate_datetime(parameter_name, 12345)
 
 # Date and datetime ordering
 

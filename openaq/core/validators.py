@@ -10,12 +10,14 @@ from openaq.core.exceptions import (
 )
 from openaq.core.types import (
     _DATA_VALUES,
+    _LATEST_ORDER_BY_VALUES,
     _PARAMETER_TYPE_VALUES,
     _ROLLUP_VALUES,
     _SORT_ORDER_VALUES,
     BboxOnly,
     CoordinatesRadius,
     Data,
+    LatestOrderBy,
     ParameterType,
     Rollup,
     SortOrder,
@@ -485,6 +487,37 @@ def validate_order_by(order_by: object) -> str:
     return order_by
 
 
+def latest_order_by_check(order_by: object) -> TypeGuard[LatestOrderBy]:
+    """Check if value is a valid order_by value for parameters/{parameters_id}/latest.
+
+    Args:
+        order_by: Value to validate as a order_by query parameter.
+
+    Returns:
+        True if value is one of the valid values, False otherwise.
+    """
+    return isinstance(order_by, str) and order_by in _LATEST_ORDER_BY_VALUES
+
+
+def validate_latest_order_by(order_by: object) -> LatestOrderBy:
+    """Validate order_by query parameter for `parameters/{parameters_id}/latest` and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated sort_order value (one of: 'sensors_id' or 'locations_id').
+
+    Raises:
+        InvalidParameterError: If order_by is not a valid order by string.
+    """
+    if not latest_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LATEST_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
 def validate_sort_order(sort_order: object) -> SortOrder:
     """Validate sort_order query parameter and raise error if invalid.
 
@@ -822,6 +855,27 @@ def datetime_timezone_consistency_check(
         True if both values are timezone-aware or both are naive, False otherwise.
     """
     return (datetime_from.utcoffset() is None) == (datetime_to.utcoffset() is None)
+
+
+def validate_datetime(parameter_name: str, dt: object) -> datetime.datetime | str:
+    """Check that a datetime value is a valid datetime.datetime.
+
+    Args:
+        parameter_name: The name of the parameter, used for Error
+        dt: Value representing the datetime parameter
+
+    Returns:
+        The unaltered validated dt value
+
+    Raises:
+        InvalidParameterError: If parameter is not of datetime.datetime or string formatted as ISO 8601.
+
+    """
+    if not datetime_check(dt):
+        raise InvalidParameterError(
+            f"Invalid {parameter_name} parameter, must be either datetime.datetime type or ISO-8601 formatted date string, got {type(dt)}"
+        )
+    return dt
 
 
 def validate_datetime_params(
