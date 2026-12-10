@@ -1,0 +1,29 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.openaq.org/v3/licenses?limit=100&page=1
+  response:
+    status: 200
+    headers:
+      date: Fri, 25 Jul 2025 16:42:58 GMT
+      server: uvicorn
+      content-type: application/json
+      cache-control: public, max-age=900
+      vary: Accept-Encoding
+      content-encoding: gzip
+      Transfer-Encoding: chunked
+    body:
+      string: '{"meta":{"name":"openaq-api","website":"/","page":1,"limit":100,"found":11},"results":[{"id":30,"name":"CC
+        BY-SA 4.0 DEED","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"id":31,"name":"Taiwan
+        Open Government Data License","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://data.gov.tw/en/license"},{"id":32,"name":"CC
+        BY 2.5 DEED","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://creativecommons.org/licenses/by/2.5/"},{"id":33,"name":"US
+        Public Domain","commercialUseAllowed":true,"attributionRequired":false,"shareAlikeRequired":false,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"http://www.usa.gov/publicdomain/label/1.0/"},{"id":34,"name":"UK
+        OGL \"Open Government License\"","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":false,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"},{"id":35,"name":"Poland
+        GIOS TOS","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://powietrze.gios.gov.pl/pjp/content/terms_of_service"},{"id":36,"name":"Mexico
+        SINAICA Terms and Conditions","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://datos.gob.mx/libreusomx"},{"id":37,"name":"Australian
+        Capital Territory (ACT) Government Copyright","commercialUseAllowed":false,"attributionRequired":true,"shareAlikeRequired":false,"modificationAllowed":false,"redistributionAllowed":true,"sourceUrl":"https://www.health.act.gov.au/copyright"},{"id":38,"name":"CC0
+        1.0 DEED","commercialUseAllowed":true,"attributionRequired":false,"shareAlikeRequired":false,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://creativecommons.org/publicdomain/zero/1.0/deed.ca"},{"id":39,"name":"Japan
+        Terms of Use v2","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":false,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://www.env.go.jp/kanbo/koho/opendata.html"},{"id":41,"name":"CC
+        BY 4.0 DEED","commercialUseAllowed":true,"attributionRequired":true,"shareAlikeRequired":true,"modificationAllowed":true,"redistributionAllowed":true,"sourceUrl":"https://creativecommons.org/licenses/by/4.0/"}]}'
+  recorded_at: 2025-07-25 16:42:59
+recorded_with: VCR-vcr/2.0.0

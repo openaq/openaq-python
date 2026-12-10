@@ -1,0 +1,22 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.openaq.org/v3/locations/1
+  response:
+    status: 200
+    headers:
+      date: Fri, 25 Jul 2025 16:42:58 GMT
+      server: uvicorn
+      content-type: application/json
+      cache-control: public, max-age=900
+      vary: Accept-Encoding
+      content-encoding: gzip
+      Transfer-Encoding: chunked
+    body:
+      string: '{"meta":{"name":"openaq-api","website":"/","page":1,"limit":100,"found":1},"results":[{"id":1,"name":"testing
+        site 1","locality":null,"timezone":"Pacific/Tahiti","country":{"id":194,"code":"PF","name":"French
+        Polynesia"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":1,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":-16.51516,"longitude":-151.76306},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-151.76306,-16.51516,-151.76306,-16.51516],"distance":null,"datetimeFirst":{"utc":"2021-12-15T10:00:00Z","local":"2021-12-15T00:00:00-10:00"},"datetimeLast":{"utc":"2025-07-09T01:30:00Z","local":"2025-07-08T15:30:00-10:00"}}]}'
+  recorded_at: 2025-07-25 16:42:59
+recorded_with: VCR-vcr/2.0.0

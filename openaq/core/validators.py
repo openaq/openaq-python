@@ -9,16 +9,32 @@ from openaq.core.exceptions import (
     InvalidParameterError,
 )
 from openaq.core.types import (
+    _COUNTRIES_ORDER_BY_VALUES,
     _DATA_VALUES,
-    _LATEST_ORDER_BY_VALUES,
+    _INSTRUMENTS_ORDER_BY_VALUES,
+    _LICENSES_ORDER_BY_VALUES,
+    _LOCATIONS_ORDER_BY_VALUES,
+    _MANUFACTURERS_ORDER_BY_VALUES,
+    _OWNERS_ORDER_BY_VALUES,
     _PARAMETER_TYPE_VALUES,
+    _PARAMETERS_LATEST_ORDER_BY_VALUES,
+    _PARAMETERS_ORDER_BY_VALUES,
+    _PROVIDERS_ORDER_BY_VALUES,
     _ROLLUP_VALUES,
     _SORT_ORDER_VALUES,
     BboxOnly,
     CoordinatesRadius,
+    CountriesOrderBy,
     Data,
-    LatestOrderBy,
+    InstrumentsOrderBy,
+    LicensesOrderBy,
+    LocationsOrderBy,
+    ManufacturersOrderBy,
+    OwnersOrderBy,
+    ParametersLatestOrderBy,
+    ParametersOrderBy,
     ParameterType,
+    ProvidersOrderBy,
     Rollup,
     SortOrder,
 )
@@ -469,51 +485,301 @@ def validate_mobile(mobile: object) -> bool:
     return mobile
 
 
-def validate_order_by(order_by: object) -> str:
-    """Validate order_by query parameter and raise error if invalid.
+def countries_order_by_check(order_by: object) -> TypeGuard[CountriesOrderBy]:
+    """Check if value is a valid order_by value for /countries.
 
     Args:
-        order_by: Value representing the order_by query parameter (field name to sort by).
+        order_by: Value to validate as an order_by query parameter.
 
     Returns:
-        The unaltered validated order_by string.
-
-    Raises:
-        InvalidParameterError: If order_by is not a string.
+        True if value is one of the valid countries order_by values, False otherwise.
     """
     if not isinstance(order_by, str):
-        message = f"order by parameter must be a string, got: {type(order_by)}"
-        raise InvalidParameterError(message)
-    return order_by
+        return False
+    return order_by in _COUNTRIES_ORDER_BY_VALUES
 
 
-def latest_order_by_check(order_by: object) -> TypeGuard[LatestOrderBy]:
-    """Check if value is a valid order_by value for parameters/{parameters_id}/latest.
-
-    Args:
-        order_by: Value to validate as a order_by query parameter.
-
-    Returns:
-        True if value is one of the valid values, False otherwise.
-    """
-    return isinstance(order_by, str) and order_by in _LATEST_ORDER_BY_VALUES
-
-
-def validate_latest_order_by(order_by: object) -> LatestOrderBy:
-    """Validate order_by query parameter for `parameters/{parameters_id}/latest` and raise error if invalid.
+def validate_countries_order_by(order_by: object) -> CountriesOrderBy:
+    """Validate order_by query parameter for /countries and raise error if invalid.
 
     Args:
         order_by: Value representing the order_by query parameter.
 
     Returns:
-        The unaltered validated sort_order value (one of: 'sensors_id' or 'locations_id').
+        The unaltered validated order_by value.
 
     Raises:
-        InvalidParameterError: If order_by is not a valid order by string.
+        InvalidParameterError: If order_by is not one of the valid countries order_by values.
     """
-    if not latest_order_by_check(order_by):
+    if not countries_order_by_check(order_by):
         raise InvalidParameterError(
-            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LATEST_ORDER_BY_VALUES)}"
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_COUNTRIES_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def instruments_order_by_check(order_by: object) -> TypeGuard[InstrumentsOrderBy]:
+    """Check if value is a valid order_by value for /instruments.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid instruments order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _INSTRUMENTS_ORDER_BY_VALUES
+
+
+def validate_instruments_order_by(order_by: object) -> InstrumentsOrderBy:
+    """Validate order_by query parameter for /instruments and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid instruments order_by values.
+    """
+    if not instruments_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_INSTRUMENTS_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def licenses_order_by_check(order_by: object) -> TypeGuard[LicensesOrderBy]:
+    """Check if value is a valid order_by value for /licenses.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid licenses order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _LICENSES_ORDER_BY_VALUES
+
+
+def validate_licenses_order_by(order_by: object) -> LicensesOrderBy:
+    """Validate order_by query parameter for /licenses and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid licenses order_by values.
+    """
+    if not licenses_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LICENSES_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def locations_order_by_check(order_by: object) -> TypeGuard[LocationsOrderBy]:
+    """Check if value is a valid order_by value for /locations.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid locations order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _LOCATIONS_ORDER_BY_VALUES
+
+
+def validate_locations_order_by(order_by: object) -> LocationsOrderBy:
+    """Validate order_by query parameter for /locations and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid locations order_by values.
+    """
+    if not locations_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_LOCATIONS_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def manufacturers_order_by_check(order_by: object) -> TypeGuard[ManufacturersOrderBy]:
+    """Check if value is a valid order_by value for /manufacturers.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid manufacturers order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _MANUFACTURERS_ORDER_BY_VALUES
+
+
+def validate_manufacturers_order_by(order_by: object) -> ManufacturersOrderBy:
+    """Validate order_by query parameter for /manufacturers and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid manufacturers order_by values.
+    """
+    if not manufacturers_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_MANUFACTURERS_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def owners_order_by_check(order_by: object) -> TypeGuard[OwnersOrderBy]:
+    """Check if value is a valid order_by value for /owners.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid owners order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _OWNERS_ORDER_BY_VALUES
+
+
+def validate_owners_order_by(order_by: object) -> OwnersOrderBy:
+    """Validate order_by query parameter for /owners and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid owners order_by values.
+    """
+    if not owners_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_OWNERS_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def parameters_order_by_check(order_by: object) -> TypeGuard[ParametersOrderBy]:
+    """Check if value is a valid order_by value for /parameters.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid parameters order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _PARAMETERS_ORDER_BY_VALUES
+
+
+def validate_parameters_order_by(order_by: object) -> ParametersOrderBy:
+    """Validate order_by query parameter for /parameters and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid parameters order_by values.
+    """
+    if not parameters_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_PARAMETERS_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def parameters_latest_order_by_check(
+    order_by: object,
+) -> TypeGuard[ParametersLatestOrderBy]:
+    """Check if value is a valid order_by value for /parameters/{parameters_id}/latest.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of: 'sensors_id', 'locations_id', False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _PARAMETERS_LATEST_ORDER_BY_VALUES
+
+
+def validate_parameters_latest_order_by(order_by: object) -> ParametersLatestOrderBy:
+    """Validate order_by query parameter for /parameters/{parameters_id}/latest and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid parameters latest order_by values.
+    """
+    if not parameters_latest_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_PARAMETERS_LATEST_ORDER_BY_VALUES)}"
+        )
+    return order_by
+
+
+def providers_order_by_check(order_by: object) -> TypeGuard[ProvidersOrderBy]:
+    """Check if value is a valid order_by value for /providers.
+
+    Args:
+        order_by: Value to validate as an order_by query parameter.
+
+    Returns:
+        True if value is one of the valid providers order_by values, False otherwise.
+    """
+    if not isinstance(order_by, str):
+        return False
+    return order_by in _PROVIDERS_ORDER_BY_VALUES
+
+
+def validate_providers_order_by(order_by: object) -> ProvidersOrderBy:
+    """Validate order_by query parameter for /providers and raise error if invalid.
+
+    Args:
+        order_by: Value representing the order_by query parameter.
+
+    Returns:
+        The unaltered validated order_by value.
+
+    Raises:
+        InvalidParameterError: If order_by is not one of the valid providers order_by values.
+    """
+    if not providers_order_by_check(order_by):
+        raise InvalidParameterError(
+            f"Invalid order_by: {order_by}. Must be one of: {', '.join(_PROVIDERS_ORDER_BY_VALUES)}"
         )
     return order_by
 

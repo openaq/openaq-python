@@ -2,15 +2,15 @@
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import ProvidersResponse
-from openaq.core.types import SortOrder
+from openaq.core.types import ProvidersOrderBy, SortOrder
 from openaq.core.validators import (
     validate_geospatial_params,
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_iso_param,
     validate_limit_param,
-    validate_order_by,
     validate_page_param,
+    validate_providers_order_by,
     validate_sort_order,
 )
 
@@ -53,7 +53,7 @@ class Providers(ResourceBase):
         self,
         page: int = 1,
         limit: int = 1000,
-        order_by: str | None = None,
+        order_by: ProvidersOrderBy | None = None,
         sort_order: SortOrder | None = None,
         parameters_id: int | list[int] | None = None,
         monitor: bool | None = None,
@@ -117,7 +117,7 @@ class Providers(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = validate_providers_order_by(order_by)
         params = build_query_params(
             page=page,
             limit=limit,

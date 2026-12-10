@@ -6,16 +6,16 @@ from openaq.core.responses import (
     LocationsResponse,
     SensorsResponse,
 )
-from openaq.core.types import SortOrder
+from openaq.core.types import LocationsOrderBy, SortOrder
 from openaq.core.validators import (
     validate_countries_query_parameters,
     validate_geospatial_params,
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_limit_param,
+    validate_locations_order_by,
     validate_mobile,
     validate_monitor,
-    validate_order_by,
     validate_page_param,
     validate_sort_order,
 )
@@ -101,7 +101,7 @@ class Locations(ResourceBase):
         iso: str | None = None,
         monitor: bool | None = None,
         mobile: bool | None = None,
-        order_by: str | None = None,
+        order_by: LocationsOrderBy | None = None,
         sort_order: SortOrder | None = None,
     ) -> LocationsResponse:
         """List locations based on provided filters.
@@ -190,7 +190,7 @@ class Locations(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = validate_locations_order_by(order_by)
         params = build_query_params(
             page=page,
             limit=limit,

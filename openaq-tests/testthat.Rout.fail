@@ -1,0 +1,904 @@
+
+R version 4.5.0 (2025-04-11) -- "How About a Twenty-Six"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> # This file is part of the standard setup for testthat.
+> # It is recommended that you do not modify it.
+> #
+> # Where should you do additional test configuration?
+> # Learn more about the roles of various files in:
+> # * https://r-pkgs.org/testing-design.html#sec-tests-files-overview
+> # * https://testthat.r-lib.org/articles/special-files.html
+> 
+> library(testthat)
+> library(withr)
+> library(openaq)
+> 
+> test_check("openaq")
+CrulAdapter enabled!
+HttrAdapter enabled!
+Httr2Adapter enabled!
+CrulAdapter enabled!
+HttrAdapter enabled!
+Httr2Adapter enabled!
+CrulAdapter disabled!
+HttrAdapter disabled!
+Httr2Adapter disabled!
+Setting `max_tries = 2`.
+CrulAdapter enabled!
+HttrAdapter enabled!
+Httr2Adapter enabled!
+Setting `max_tries = 2`.
+CrulAdapter disabled!
+HttrAdapter disabled!
+Httr2Adapter disabled!
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+Setting `max_tries = 2`.
+[ FAIL 46 | WARN 0 | SKIP 0 | PASS 230 ]
+
+══ Failed tests ════════════════════════════════════════════════════════════════
+── Error ('test-countries.R:3:5'): get_country(9) works ────────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-countries.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_country(9) at test-countries.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-countries.R:12:5'): list_countries() works ─────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-countries.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_countries() at test-countries.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-countries.R:21:5'): get_country(9) as list works ───────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-countries.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_country(9, as_data_frame = FALSE) at test-countries.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-countries.R:31:5'): list_countries() as list works ─────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-countries.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_countries(as_data_frame = FALSE) at test-countries.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:3:5'): get_instrument(2) works ───────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_instrument(2) at test-instruments.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:12:5'): list_manufacturer_instruments() works ────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_manufacturer_instruments(8) at test-instruments.R:12:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:22:5'): list_instruments() works ─────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:21:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_instruments() at test-instruments.R:22:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:31:5'): get_instrument(2) as list works ──────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_instrument(2, as_data_frame = FALSE) at test-instruments.R:31:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:41:5'): list_instruments() as list works ─────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:40:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_instruments(as_data_frame = FALSE) at test-instruments.R:41:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-instruments.R:51:5'): list_manufacturer_instruments(8) as list works ──
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-instruments.R:50:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_manufacturer_instruments(8, as_data_frame = FALSE) at test-instruments.R:51:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:3:5'): list_parameter_latest(2) works ─────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-latest.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_parameter_latest(2) at test-latest.R:3:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:12:5'): list_parameter_latest(2) as list works ────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-latest.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_parameter_latest(2, as_data_frame = FALSE) at test-latest.R:12:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:22:5'): list_location_latest(1) works ─────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-latest.R:21:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_location_latest(1) at test-latest.R:22:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:32:5'): list_location_latest(1) datetime_min works ────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-latest.R:31:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_location_latest(1, datetime_min = t) at test-latest.R:32:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:41:5'): list_location_latest(1) as list works ─────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-latest.R:40:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_location_latest(1, as_data_frame = FALSE) at test-latest.R:41:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-latest.R:50:1'): (code run outside of `test_that()`) ───────────
+Error: lexical error: invalid char in json text.
+                                       ../../tests/fixtures/latest.jso
+                     (right here) ------^
+
+Backtrace:
+    ▆
+ 1. └─jsonlite::fromJSON(fixture_path, simplifyVector = FALSE) at test-latest.R:50:1
+ 2.   └─jsonlite:::parse_and_simplify(...)
+ 3.     └─jsonlite:::parseJSON(txt, bigint_as_char)
+ 4.       └─jsonlite:::parse_string(txt, bigint_as_char)
+── Error ('test-licenses.R:3:5'): get_license(30) works ────────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-licenses.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_license(30) at test-licenses.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-licenses.R:12:5'): list_licenses() works ───────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-licenses.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_licenses() at test-licenses.R:12:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-licenses.R:21:5'): get_license(30) as list works ───────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-licenses.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_license(30, as_data_frame = FALSE) at test-licenses.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-licenses.R:31:5'): list_licenses() as list works ───────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-licenses.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_licenses(as_data_frame = FALSE) at test-licenses.R:31:5
+  4.   └─openaq:::fetch(path, params_list, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-locations.R:3:5'): get_location(1) works ───────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-locations.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_location(1) at test-locations.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-locations.R:12:5'): list_locations() works ─────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-locations.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_locations() at test-locations.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-locations.R:21:5'): get_location(1) as list works ──────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-locations.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_location(1, as_data_frame = FALSE) at test-locations.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-locations.R:31:5'): list_locations() as list works ─────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-locations.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_locations(as_data_frame = FALSE) at test-locations.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-manufacturers.R:3:5'): get_manufacturer(8) works ───────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-manufacturers.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_manufacturer(8) at test-manufacturers.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-manufacturers.R:12:5'): list_manufacturers() works ─────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-manufacturers.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_manufacturers() at test-manufacturers.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-manufacturers.R:21:5'): get_manufacturer(8) as list works ──────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-manufacturers.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_manufacturer(8, as_data_frame = FALSE) at test-manufacturers.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-manufacturers.R:31:5'): list_manufacturers() as list works ─────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-manufacturers.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_manufacturers(as_data_frame = FALSE) at test-manufacturers.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-measurements.R:3:1'): (code run outside of `test_that()`) ──────
+Error: lexical error: invalid char in json text.
+                                       ../../tests/fixtures/measuremen
+                     (right here) ------^
+
+Backtrace:
+    ▆
+ 1. └─jsonlite::fromJSON(fixture_path, simplifyVector = FALSE) at test-measurements.R:3:1
+ 2.   └─jsonlite:::parse_and_simplify(...)
+ 3.     └─jsonlite:::parseJSON(txt, bigint_as_char)
+ 4.       └─jsonlite:::parse_string(txt, bigint_as_char)
+── Error ('test-owners.R:3:5'): get_owner(1) works ─────────────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-owners.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_owner(1) at test-owners.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-owners.R:12:5'): list_owners() works ───────────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-owners.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_owners() at test-owners.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-owners.R:21:5'): get_owner(1) as list works ────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-owners.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_owner(1, as_data_frame = FALSE) at test-owners.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-owners.R:31:5'): list_owners() as list works ───────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-owners.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_owners(as_data_frame = FALSE) at test-owners.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-parameters.R:3:5'): get_parameter(2) works ─────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-parameters.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_parameter(2) at test-parameters.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-parameters.R:12:5'): list_parameters() works ───────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-parameters.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_parameters() at test-parameters.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-parameters.R:21:5'): get_parameter(2) as list works ────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-parameters.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_parameter(2, as_data_frame = FALSE) at test-parameters.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-parameters.R:31:5'): list_parameters() as list works ───────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-parameters.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_parameters(as_data_frame = FALSE) at test-parameters.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-providers.R:3:5'): get_provider(119) works ─────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-providers.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_provider(119) at test-providers.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-providers.R:12:5'): list_providers() works ─────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-providers.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_providers() at test-providers.R:12:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-providers.R:21:5'): get_provider(119) as list works ────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-providers.R:20:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_provider(119, as_data_frame = FALSE) at test-providers.R:21:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-providers.R:31:5'): list_providers() as list works ─────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-providers.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_providers(as_data_frame = FALSE) at test-providers.R:31:5
+  4.   └─openaq:::fetch(...)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-sensors.R:3:5'): get_sensor(5) works ───────────────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-sensors.R:2:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_sensor(5) at test-sensors.R:3:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-sensors.R:12:5'): get_sensor(5) as list works ──────────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-sensors.R:11:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::get_sensor(5, as_data_frame = FALSE) at test-sensors.R:12:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-sensors.R:22:5'): list_location_sensors(3) works ───────────────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-sensors.R:21:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_location_sensors(3) at test-sensors.R:22:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-sensors.R:31:5'): list_location_sensors(3) as list works ───────
+Error in `as.character(x[[i]])`: cannot coerce type 'weakref' to vector of type 'character'
+Backtrace:
+     ▆
+  1. ├─vcr::use_cassette(...) at test-sensors.R:30:3
+  2. │ └─cassette$call_block(...)
+  3. └─openaq::list_location_sensors(3, as_data_frame = FALSE) at test-sensors.R:31:5
+  4.   └─openaq:::fetch(path, dry_run = dry_run, api_key = api_key)
+  5.     └─openaq:::handle_request(req, dry_run)
+  6.       └─httr2::req_perform(req)
+  7.         └─webmockr (local) mock(req)
+  8.           └─Httr2Adapter$new()$handle_request(req)
+  9.             └─private$request_handler(req)$handle()
+ 10.               └─eval(parse(text = req_type_fun))(self$request)
+ 11.                 └─vcr:::serialize_to_httr2(request, super$get_stubbed_response(request))
+ 12.                   └─resp$set_request_headers(request$headers, capitalize = FALSE)
+ 13.                     └─private$normalize_headers(headers, capitalize)
+ 14.                       └─webmockr:::normalize_headers(x, capitalize)
+── Error ('test-sensors.R:40:1'): (code run outside of `test_that()`) ──────────
+Error: lexical error: invalid char in json text.
+                                       ../../tests/fixtures/sensors.js
+                     (right here) ------^
+
+Backtrace:
+    ▆
+ 1. └─jsonlite::fromJSON(fixture_path, simplifyVector = FALSE) at test-sensors.R:40:1
+ 2.   └─jsonlite:::parse_and_simplify(...)
+ 3.     └─jsonlite:::parseJSON(txt, bigint_as_char)
+ 4.       └─jsonlite:::parse_string(txt, bigint_as_char)
+
+[ FAIL 46 | WARN 0 | SKIP 0 | PASS 230 ]
+Error: Test failures
+Execution halted
