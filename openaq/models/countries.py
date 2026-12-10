@@ -2,12 +2,12 @@
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import CountriesResponse
-from openaq.core.types import SortOrder
+from openaq.core.types import CountriesOrderBy, SortOrder
 from openaq.core.validators import (
+    validate_countries_order_by,
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_limit_param,
-    validate_order_by,
     validate_page_param,
     validate_sort_order,
 )
@@ -51,7 +51,7 @@ class Countries(ResourceBase):
         self,
         page: int = 1,
         limit: int = 1000,
-        order_by: str | None = None,
+        order_by: CountriesOrderBy | None = None,
         sort_order: SortOrder | None = None,
         parameters_id: int | list[int] | None = None,
         providers_id: int | list[int] | None = None,
@@ -91,7 +91,7 @@ class Countries(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = validate_countries_order_by(order_by)
         if parameters_id is not None:
             parameters_id = validate_integer_or_list_integer_params(
                 "parameters_id", parameters_id

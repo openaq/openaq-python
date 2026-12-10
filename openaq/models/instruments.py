@@ -2,11 +2,11 @@
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import InstrumentsResponse
-from openaq.core.types import SortOrder
+from openaq.core.types import InstrumentsOrderBy, SortOrder
 from openaq.core.validators import (
+    validate_instruments_order_by,
     validate_integer_id,
     validate_limit_param,
-    validate_order_by,
     validate_page_param,
     validate_sort_order,
 )
@@ -50,7 +50,7 @@ class Instruments(ResourceBase):
         self,
         page: int = 1,
         limit: int = 1000,
-        order_by: str | None = None,
+        order_by: InstrumentsOrderBy | None = None,
         sort_order: SortOrder | None = None,
     ) -> InstrumentsResponse:
         """List instruments based on provided filters.
@@ -86,7 +86,7 @@ class Instruments(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = validate_instruments_order_by(order_by)
         params = build_query_params(
             page=page, limit=limit, order_by=order_by, sort_order=sort_order
         )

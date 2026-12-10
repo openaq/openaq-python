@@ -31,6 +31,25 @@ from openaq.core.validators import (
     radius_check,
     rollup_check,
     to_datetime,
+
+    countries_order_by_check,
+    instruments_order_by_check,
+    licenses_order_by_check,
+    locations_order_by_check,
+    manufacturers_order_by_check,
+    owners_order_by_check,
+    parameters_latest_order_by_check,
+    parameters_order_by_check,
+    providers_order_by_check,
+    validate_countries_order_by,
+    validate_instruments_order_by,
+    validate_licenses_order_by,
+    validate_locations_order_by,
+    validate_manufacturers_order_by,
+    validate_owners_order_by,
+    validate_parameters_latest_order_by,
+    validate_parameters_order_by,
+    validate_providers_order_by,
     validate_bbox,
     validate_coordinates,
     validate_data,
@@ -43,7 +62,6 @@ from openaq.core.validators import (
     validate_limit_param,
     validate_mobile,
     validate_monitor,
-    validate_order_by,
     validate_page_param,
     validate_parameter_type,
     validate_radius,
@@ -246,13 +264,6 @@ def test_check_accepts_exactly_valid_values(check, is_valid, values, data):
             id="mobile",
         ),
         pytest.param(
-            validate_order_by,
-            lambda v: isinstance(v, str),
-            InvalidParameterError,
-            ANY_VALUE,
-            id="order-by",
-        ),
-        pytest.param(
             validate_sort_order,
             is_one_of(SORT_ORDER_VALUES),
             InvalidParameterError,
@@ -270,6 +281,249 @@ def test_validator_accepts_exactly_valid_values(validate, is_valid, error, value
     else:
         with pytest.raises(error):
             validate(value)
+
+
+# order_by
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_countries_order_by_check(value, valid):
+    assert countries_order_by_check(value) == valid
+
+
+def test_validate_countries_order_by_valid():
+    assert validate_countries_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_countries_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_countries_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_instruments_order_by_check(value, valid):
+    assert instruments_order_by_check(value) == valid
+
+
+def test_validate_instruments_order_by_valid():
+    assert validate_instruments_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_instruments_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_instruments_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_licenses_order_by_check(value, valid):
+    assert licenses_order_by_check(value) == valid
+
+
+def test_validate_licenses_order_by_valid():
+    assert validate_licenses_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_licenses_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_licenses_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_locations_order_by_check(value, valid):
+    assert locations_order_by_check(value) == valid
+
+
+def test_validate_locations_order_by_valid():
+    assert validate_locations_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_locations_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_locations_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_manufacturers_order_by_check(value, valid):
+    assert manufacturers_order_by_check(value) == valid
+
+
+def test_validate_manufacturers_order_by_valid():
+    assert validate_manufacturers_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_manufacturers_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_manufacturers_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_owners_order_by_check(value, valid):
+    assert owners_order_by_check(value) == valid
+
+
+def test_validate_owners_order_by_valid():
+    assert validate_owners_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_owners_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_owners_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_parameters_order_by_check(value, valid):
+    assert parameters_order_by_check(value) == valid
+
+
+def test_validate_parameters_order_by_valid():
+    assert validate_parameters_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_parameters_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_parameters_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("sensors_id", True, id="sensors_id"),
+        pytest.param("locations_id", True, id="locations_id"),
+        pytest.param("sensorsId", False, id="sensors-camel-case"),
+        pytest.param("locationsId", False, id="locations-camel-case"),
+        pytest.param("SENSORS_ID", False, id="uppercase"),
+        pytest.param("id", False, id="id"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_parameters_latest_order_by_check(value, valid):
+    assert parameters_latest_order_by_check(value) == valid
+
+
+@pytest.mark.parametrize("value", ["sensors_id", "locations_id"])
+def test_validate_parameters_latest_order_by_valid(value):
+    assert validate_parameters_latest_order_by(value) == value
+
+
+@pytest.mark.parametrize(
+    "value", ["sensorsId", "locationsId", "SENSORS_ID", "id", "", None, 1]
+)
+def test_validate_parameters_latest_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_parameters_latest_order_by(value)
+
+
+@pytest.mark.parametrize(
+    "value,valid",
+    [
+        pytest.param("id", True, id="id"),
+        pytest.param("ID", False, id="uppercase"),
+        pytest.param("Id", False, id="capitalized"),
+        pytest.param("not_a_field", False, id="unknown-field"),
+        pytest.param("", False, id="empty-string"),
+        pytest.param(None, False, id="none"),
+        pytest.param(1, False, id="int"),
+    ],
+)
+def test_providers_order_by_check(value, valid):
+    assert providers_order_by_check(value) == valid
+
+
+def test_validate_providers_order_by_valid():
+    assert validate_providers_order_by("id") == "id"
+
+
+@pytest.mark.parametrize("value", ["ID", "not_a_field", "", None, 1])
+def test_validate_providers_order_by_invalid(value):
+    with pytest.raises(InvalidParameterError):
+        validate_providers_order_by(value)
+
 
 
 # Coordinates

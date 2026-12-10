@@ -4,18 +4,23 @@ import datetime
 
 from openaq.core.models import build_query_params
 from openaq.core.responses import LatestResponse, ParametersResponse
-from openaq.core.types import LatestOrderBy, ParameterType, SortOrder
+from openaq.core.types import (
+    ParametersLatestOrderBy,
+    ParametersOrderBy,
+    ParameterType,
+    SortOrder,
+)
 from openaq.core.validators import (
     validate_datetime,
     validate_geospatial_params,
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_iso_param,
-    validate_latest_order_by,
     validate_limit_param,
-    validate_order_by,
     validate_page_param,
     validate_parameter_type,
+    validate_parameters_latest_order_by,
+    validate_parameters_order_by,
     validate_sort_order,
 )
 
@@ -60,7 +65,7 @@ class Parameters(ResourceBase):
         page: int = 1,
         limit: int = 100,
         datetime_min: datetime.datetime | str | None = None,
-        order_by: LatestOrderBy | None = None,
+        order_by: ParametersLatestOrderBy | None = None,
         sort_order: SortOrder | None = None,
     ) -> LatestResponse:
         """Retrieve latest measurements from a location.
@@ -102,7 +107,9 @@ class Parameters(ResourceBase):
             sort_order = validate_sort_order(sort_order)
         api_order_by: str | None = None
         if order_by is not None:
-            api_order_by = _LATEST_ORDER_BY_API[validate_latest_order_by(order_by)]
+            api_order_by = _LATEST_ORDER_BY_API[
+                validate_parameters_latest_order_by(order_by)
+            ]
         params = build_query_params(
             page=page,
             limit=limit,
@@ -117,7 +124,7 @@ class Parameters(ResourceBase):
         self,
         page: int = 1,
         limit: int = 1000,
-        order_by: str | None = None,
+        order_by: ParametersOrderBy | None = None,
         sort_order: SortOrder | None = None,
         parameter_type: ParameterType | None = None,
         coordinates: tuple[float, float] | None = None,
@@ -172,7 +179,7 @@ class Parameters(ResourceBase):
         if sort_order is not None:
             sort_order = validate_sort_order(sort_order)
         if order_by is not None:
-            order_by = validate_order_by(order_by)
+            order_by = validate_parameters_order_by(order_by)
         if parameter_type is not None:
             parameter_type = validate_parameter_type(parameter_type)
         params = build_query_params(

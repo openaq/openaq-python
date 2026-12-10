@@ -1,0 +1,42 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.openaq.org/v3/locations?limit=100&page=1
+  response:
+    status: 200
+    headers:
+      date: Fri, 25 Jul 2025 16:42:58 GMT
+      server: uvicorn
+      content-type: application/json
+      cache-control: public, max-age=900
+      vary: Accept-Encoding
+      content-encoding: gzip
+      Transfer-Encoding: chunked
+    body:
+      string: '{"meta":{"name":"openaq-api","website":"/","page":1,"limit":100,"found":6},"results":[{"id":1,"name":"testing
+        site 1","locality":null,"timezone":"Pacific/Tahiti","country":{"id":194,"code":"PF","name":"French
+        Polynesia"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":1,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":-16.51516,"longitude":-151.76306},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-151.76306,-16.51516,-151.76306,-16.51516],"distance":null,"datetimeFirst":{"utc":"2021-12-15T10:00:00Z","local":"2021-12-15T00:00:00-10:00"},"datetimeLast":{"utc":"2025-07-09T01:30:00Z","local":"2025-07-08T15:30:00-10:00"}},{"id":2,"name":"testing
+        site 2","locality":null,"timezone":"America/Los_Angeles","country":{"id":155,"code":"US","name":"United
+        States"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":2,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":44.75228,"longitude":-121.8418},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-121.8418,44.75228,-121.8418,44.75228],"distance":null,"datetimeFirst":{"utc":"2023-03-01T08:30:00Z","local":"2023-03-01T00:30:00-08:00"},"datetimeLast":{"utc":"2023-04-01T07:30:00Z","local":"2023-04-01T00:30:00-07:00"}},{"id":3,"name":"testing
+        site 3","locality":null,"timezone":"America/New_York","country":{"id":155,"code":"US","name":"United
+        States"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":3,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":42.315,"longitude":-71.104},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-71.104,42.315,-71.104,42.315],"distance":null,"datetimeFirst":{"utc":"2023-03-01T05:30:00Z","local":"2023-03-01T00:30:00-05:00"},"datetimeLast":{"utc":"2023-04-01T04:30:00Z","local":"2023-04-01T00:30:00-04:00"}},{"id":4,"name":"testing
+        site 4","locality":null,"timezone":"Europe/London","country":{"id":79,"code":"GB","name":"United
+        Kingdom"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":4,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":51.487236,"longitude":-0.107389},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-0.107389,51.487236,-0.107389,51.487236],"distance":null,"datetimeFirst":{"utc":"2023-03-01T00:30:00Z","local":"2023-03-01T00:30:00Z"},"datetimeLast":{"utc":"2023-03-31T23:30:00Z","local":"2023-04-01T00:30:00+01:00"}},{"id":6,"name":"testing
+        site 6","locality":null,"timezone":"Asia/Kolkata","country":{"id":9,"code":"IN","name":"India"},"owner":{"id":1,"name":"OpenAQ
+        admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":6,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":22.70763,"longitude":75.85257},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[75.85257,22.70763,75.85257,22.70763],"distance":null,"datetimeFirst":{"utc":"2023-02-28T19:00:00Z","local":"2023-03-01T00:30:00+05:30"},"datetimeLast":{"utc":"2023-03-31T19:00:00Z","local":"2023-04-01T00:30:00+05:30"}},{"id":7,"name":"testing
+        site 7","locality":null,"timezone":"America/Los_Angeles","country":{"id":155,"code":"US","name":"United
+        States"},"owner":{"id":1,"name":"OpenAQ admin"},"provider":{"id":119,"name":"AirNow"},"isMobile":false,"isMonitor":true,"instruments":[{"id":2,"name":"Government
+        Monitor"}],"sensors":[{"id":7,"name":"pm25 µg/m³","parameter":{"id":2,"name":"pm25","units":"µg/m³","displayName":"PM2.5"}}],"coordinates":{"latitude":44.75228,"longitude":-121.8418},"licenses":[{"id":33,"name":"US
+        Public Domain","attribution":{"name":"OpenAQ admin","url":null},"dateFrom":null,"dateTo":null}],"bounds":[-121.8418,44.75228,-121.8418,44.75228],"distance":null,"datetimeFirst":{"utc":"2023-03-01T09:00:00Z","local":"2023-03-01T01:00:00-08:00"},"datetimeLast":{"utc":"2023-04-01T08:00:00Z","local":"2023-04-01T01:00:00-07:00"}}]}'
+  recorded_at: 2025-07-25 16:42:59
+recorded_with: VCR-vcr/2.0.0
