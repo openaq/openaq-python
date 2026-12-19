@@ -842,7 +842,7 @@ class Measurement(_ModelBase):
     """
 
     period: Period
-    value: float
+    value: float | None
     parameter: ParameterBase
     coordinates: Coordinates | None
     summary: Summary
