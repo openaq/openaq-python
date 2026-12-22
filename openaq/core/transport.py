@@ -121,7 +121,7 @@ class Headers(dict[str, str]):
         Returns:
             A new Headers instance with the same key-value pairs.
         """
-        return type(self)(self)
+        return type(self)(super().copy())
 
 
 class Response:
@@ -237,6 +237,7 @@ class ConnectionPool:
         self._has_capacity = threading.Condition(self._lock)
         self._idle: dict[str, deque[PooledConnection]] = {}
         self._total: int = 0
+        self._closed = False
 
     def _evict_expired(self, host: str) -> None:
         """Removes expired idle connections for a given host.
@@ -316,7 +317,7 @@ class ConnectionPool:
                 returning it to the idle queue.
         """
         with self._has_capacity:
-            if discard:
+            if discard or self._closed:
                 try:
                     pc.conn.close()
                 except Exception:
@@ -345,8 +346,9 @@ class ConnectionPool:
             self._has_capacity.notify_all()
 
     def close_all(self) -> None:
-        """Closes all idle connections in the pool and resets its state."""
+        """Closes all idle connections and closes in-use ones as they are released."""
         with self._has_capacity:
+            self._closed = True
             for q in self._idle.values():
                 for pc in q:
                     try:
@@ -357,11 +359,9 @@ class ConnectionPool:
                             pc.host,
                             exc_info=True,
                         )
-
+                    self._total -= 1
             self._idle.clear()
-            self._total = 0
             self._has_capacity.notify_all()
-
 
 def _encode_params(
     params: Mapping[str, str | int | float | bool] | None,
