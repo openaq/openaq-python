@@ -20,6 +20,7 @@ from openaq.core.responses import (
     LocationsResponse,
     Manufacturer,
     ManufacturersResponse,
+    Measurement,
     MeasurementsResponse,
     Owner,
     OwnersResponse,
@@ -281,6 +282,11 @@ def test_field_types(name: str, response_class: _ResponseBase):
             expected_type = type_hints.get(field.name)
 
             assert value_matches_type(value, expected_type)
+
+
+def test_measurement_value_allows_none():
+    """The API can return null for a measurement value."""
+    assert value_matches_type(None, get_type_hints(Measurement)["value"])
 
 
 @dataclass
