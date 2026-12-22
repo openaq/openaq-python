@@ -1,13 +1,17 @@
 """Resource model for interacting with the parameters endpoints of the OpenAQ API."""
 
+import datetime
+
 from openaq.core.models import build_query_params
 from openaq.core.responses import LatestResponse, ParametersResponse
-from openaq.core.types import ParameterType, SortOrder
+from openaq.core.types import LatestOrderBy, ParameterType, SortOrder
 from openaq.core.validators import (
+    validate_datetime,
     validate_geospatial_params,
     validate_integer_id,
     validate_integer_or_list_integer_params,
     validate_iso_param,
+    validate_latest_order_by,
     validate_limit_param,
     validate_order_by,
     validate_page_param,
@@ -16,6 +20,11 @@ from openaq.core.validators import (
 )
 
 from .base import ResourceBase
+
+_LATEST_ORDER_BY_API = {
+    "sensors_id": "sensorsId",
+    "locations_id": "locationsId",
+}
 
 
 class Parameters(ResourceBase):
@@ -45,11 +54,25 @@ class Parameters(ResourceBase):
         parameter_response = self._client._get(f"/parameters/{parameters_id}")
         return ParametersResponse.read_response(parameter_response)
 
-    def latest(self, parameters_id: int) -> LatestResponse:
+    def latest(
+        self,
+        parameters_id: int,
+        page: int = 1,
+        limit: int = 100,
+        datetime_min: datetime.datetime | str | None = None,
+        order_by: LatestOrderBy | None = None,
+        sort_order: SortOrder | None = None,
+    ) -> LatestResponse:
         """Retrieve latest measurements from a location.
 
         Args:
             parameters_id: The locations ID of the location to retrieve.
+            page: Page number to retrieve, must be greater than zero.
+                Page count is calculated as total locations / limit.
+            limit: Number of results per page. Must be between 1 and 1,000.
+            datetime_min: Filter to latest measurements after this date/datetime.
+            order_by: Field name to sort results by, either 'locationsId' or 'sensorsId'.
+            sort_order: Sort direction, either 'asc' or 'desc'.
 
         Returns:
             LatestResponse: An instance representing the retrieved latest results.
@@ -71,7 +94,23 @@ class Parameters(ResourceBase):
             GatewayTimeoutError: Raised for HTTP 504 error, indicating a gateway timeout.
         """
         parameters_id = validate_integer_id(parameters_id)
-        latest = self._client._get(f"/parameters/{parameters_id}/latest")
+        page = validate_page_param(page)
+        limit = validate_limit_param(limit)
+        if datetime_min is not None:
+            datetime_min = validate_datetime("datetime_min", datetime_min)
+        if sort_order is not None:
+            sort_order = validate_sort_order(sort_order)
+        api_order_by: str | None = None
+        if order_by is not None:
+            api_order_by = _LATEST_ORDER_BY_API[validate_latest_order_by(order_by)]
+        params = build_query_params(
+            page=page,
+            limit=limit,
+            datetime_min=datetime_min,
+            order_by=api_order_by,
+            sort_order=sort_order,
+        )
+        latest = self._client._get(f"/parameters/{parameters_id}/latest", params=params)
         return LatestResponse.read_response(latest)
 
     def list(

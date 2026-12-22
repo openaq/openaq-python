@@ -59,17 +59,27 @@ path = "openaq/__init__.py"
 
 
 [tool.hatch.envs.hatch-test]
-features = ["orjson"]
 extra-dependencies = [
   "freezegun",
   "hypothesis",
+  "pytest-run-parallel",
+  "pytest-timeout",
 ]
 
 [[tool.hatch.envs.hatch-test.matrix]]
-python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+python = ["3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t"]
+
+[tool.hatch.envs.hatch-test.overrides]
+matrix.python.features = [
+  { value = "orjson", if = ["3.11", "3.12", "3.13", "3.14", "3.15"] },
+]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/unit"]
+testpaths = ["tests/unit", "tests/thread_safety"]
+timeout = 300
+faulthandler_timeout = 120
+faulthandler_exit_on_timeout = true
+
 
 [tool.hatch.envs.types]
 detached = true

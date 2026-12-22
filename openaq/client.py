@@ -9,6 +9,7 @@ import math
 import os
 import platform
 import re
+import threading
 import time
 import tomllib
 from collections.abc import Mapping
@@ -42,6 +43,8 @@ logger = logging.getLogger(__name__)
 
 ACCEPT_HEADER = "application/json"
 DEFAULT_BASE_URL = "https://api.openaq.org/v3/"
+
+_DEFAULT_WINDOW = timedelta(seconds=60)
 
 API_KEY_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -177,6 +180,7 @@ class OpenAQ:
             )
         self._base_url = parsed.geturl()
         self._auto_wait = auto_wait
+        self._rate_limit_lock = threading.Lock()
         self._transport = (
             _transport
             if _transport is not None
@@ -201,7 +205,7 @@ class OpenAQ:
         # assumes default until corrected by the first response
         rate_limit = rate_limit_override if rate_limit_override is not None else 60
         self._rate_limit_capacity = float(rate_limit)
-        self._rate_limit_reset_datetime = datetime.min
+        self._rate_limit_reset_datetime = datetime.now() + _DEFAULT_WINDOW
         self._rate_limit_remaining = self._rate_limit_capacity
 
         self.countries = Countries(self)
@@ -260,11 +264,11 @@ class OpenAQ:
         Raises:
             RateLimitError: If rate limited and auto_wait is False.
         """
-        if self._is_rate_limited():
-            if self._auto_wait:
-                self._wait_for_rate_limit_reset()
-                self._rate_limit_remaining = self._rate_limit_capacity
-            else:
+        with self._rate_limit_lock:
+            if not self._is_rate_limited():
+                self._rate_limit_remaining -= 1
+                return
+            if not self._auto_wait:
                 logger.error(
                     "Rate limit exceeded. Limit resets in %s seconds",
                     self._rate_limit_reset_seconds,
@@ -272,7 +276,15 @@ class OpenAQ:
                 raise RateLimitError(
                     f"Rate limit exceeded. Limit resets in {self._rate_limit_reset_seconds} seconds"
                 )
-        self._rate_limit_remaining -= 1
+
+        self._wait_for_rate_limit_reset()  # sleep without holding the lock
+
+        with self._rate_limit_lock:
+            # Only the first thread to wake refills; later ones just take from it
+            if self._rate_limit_remaining <= 0:
+                self._rate_limit_remaining = self._rate_limit_capacity
+                self._rate_limit_reset_datetime = datetime.now() + _DEFAULT_WINDOW
+            self._rate_limit_remaining -= 1
 
     def _set_rate_limit(self, headers: Headers) -> None:
         """Updates rate limit state from response headers.
@@ -290,11 +302,16 @@ class OpenAQ:
             headers, "x-ratelimit-reset", 60
         )
         now = (datetime.now() + timedelta(seconds=0.5)).replace(microsecond=0)
-        self._rate_limit_capacity = float(rate_limit_capacity)
-        self._rate_limit_remaining = rate_limit_remaining
-        self._rate_limit_reset_datetime = now + timedelta(
-            seconds=rate_limit_reset_seconds
-        )
+        new_reset = now + timedelta(seconds=rate_limit_reset_seconds)
+        with self._rate_limit_lock:
+            self._rate_limit_capacity = float(rate_limit_capacity)
+            if self._rate_limit_reset_datetime <= datetime.now():
+                self._rate_limit_remaining = rate_limit_remaining
+            else:
+                self._rate_limit_remaining = min(
+                    self._rate_limit_remaining, rate_limit_remaining
+                )
+            self._rate_limit_reset_datetime = new_reset
 
     def _wait_for_rate_limit_reset(self) -> None:
         """Blocks until the rate limit window resets.
