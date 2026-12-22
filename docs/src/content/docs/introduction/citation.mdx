@@ -1,0 +1,98 @@
+---
+title: Cite the OpenAQ Python SDK
+description: How to cite the OpenAQ Python SDK in papers, reports, and software.
+---
+
+import { Aside, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+
+If the OpenAQ Python SDK supports your work, cite the package and version you used. This credits the authors and helps others reproduce your results.
+
+<Aside type="caution" title="Cite data">
+This citation covers only the software. Data accessed through the SDK has its own sources and licenses, so [cite the data separately](https://docs.openaq.org/about/citation/#citation-templates).
+</Aside>
+
+## Find the SDK version
+
+Run this in the same environment you used for your work:
+
+```sh
+pip show openaq
+```
+
+or check from Python:
+
+```py
+import openaq
+
+print(openaq.__version__)
+```
+
+## Copy the citation
+
+Replace `X.Y.Z` with your version. Set the year to that version's release year, not the year you used it.
+
+For LaTeX, use the **biblatex** tab if your document loads the `biblatex` package, or the **BibTeX** tab if it uses `\bibliographystyle`. The BibTeX entry needs the `url` or `hyperref` package.
+
+<Tabs syncKey="citation-format">
+<TabItem label="Plain text">
+
+```txt
+Biggs, R. (2026). OpenAQ Python SDK (Version X.Y.Z) [Computer software]. OpenAQ (ROR: https://ror.org/05g88bt71). https://doi.org/10.5281/zenodo.21813086
+```
+
+</TabItem>
+<TabItem label="BibTeX">
+
+```bibtex
+@misc{OpenAQPythonSDK,
+  author = {Biggs, Russ},
+  title = {{OpenAQ Python SDK}},
+  year = {2026},
+  howpublished = {OpenAQ, \url{https://doi.org/10.5281/zenodo.21813086}},
+  note = {Version X.Y.Z. Computer software. Apache 2.0 License. OpenAQ ROR: \url{https://ror.org/05g88bt71}. Russ Biggs ORCID: \url{https://orcid.org/0009-0008-0777-8479}}
+}
+```
+
+</TabItem>
+<TabItem label="biblatex">
+
+```bibtex
+@software{OpenAQPythonSDK,
+  author = {Biggs, Russ},
+  title = {{OpenAQ Python SDK}},
+  date = {2026},
+  version = {X.Y.Z},
+  organization = {OpenAQ},
+  doi = {10.5281/zenodo.21813086},
+  url = {https://github.com/openaq/openaq-python},
+  note = {Apache 2.0 License. OpenAQ ROR: \url{https://ror.org/05g88bt71}. Russ Biggs ORCID: \url{https://orcid.org/0009-0008-0777-8479}}
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Cite one release
+
+The digital object identifier (DOI) in these templates covers all versions and points to the latest release. To cite one release, use its own DOI from the [Zenodo record](https://zenodo.org/records/21813086).
+
+## Get the citation from GitHub
+
+Select **Cite this repository** on the [openaq-python repository](https://github.com/openaq/openaq-python) page. That citation describes the latest release, so update the version and year if you used an older one.
+
+## Mention the SDK in your text
+
+In a methods section, name the SDK, its version, and the date you got the data:
+
+```txt
+We retrieved air quality data from the OpenAQ API on [Date] with the OpenAQ Python SDK, version X.Y.Z (Biggs, 2026).
+```
+
+## Next step
+
+<LinkCard
+  title="Cite OpenAQ data"
+  description="Check source licenses, credit data providers, and copy data citation templates."
+  href="https://docs.openaq.org/about/citation/"
+/>
